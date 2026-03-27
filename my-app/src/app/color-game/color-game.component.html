@@ -1,0 +1,57 @@
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">Color Game</div>
+  <button class="logout-button" (click)="logout()">Logout</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" *ngIf="username; else loginPrompt">
+  <!-- Row/Col Input -->
+  <div class="input-section">
+    <label>Nombre de lignes :</label>
+    <input type="number" [(ngModel)]="rows" (ngModelChange)="createGrid()" min="1" />
+    <label>Nombre de colonnes :</label>
+    <input type="number" [(ngModel)]="cols" (ngModelChange)="createGrid()" min="1" />
+  </div>
+
+  <!-- GRID -->
+  <div class="grid">
+    <div *ngFor="let row of grid; let i = index" class="grid-row">
+      <div *ngFor="let color of row; let j = index" class="grid-cell">
+        <div
+          class="color-box"
+          [style.background-color]="grid[i][j]"
+          (click)="openColorModal(i, j)"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGS -->
+  <div class="log-section" *ngIf="updates.length > 0">
+    <h3>Logs :</h3>
+    <ul>
+      <li *ngFor="let update of updates">
+        {{ update.updateText }} — {{ update.updateTime | date: 'short' }}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- LOGIN PROMPT -->
+<ng-template #loginPrompt>
+  <p>Veuillez vous connecter pour jouer.</p>
+</ng-template>
+
+<!-- MODAL POPUP -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal">
+    <label>Couleur</label><br />
+    <input type="color" [(ngModel)]="tempColor" />
+
+    <div class="modal-buttons">
+      <button class="cancel-btn" (click)="cancelChange()">Annuler</button>
+      <button class="confirm-btn" (click)="confirmChange()">Valider</button>
+    </div>
+  </div>
+</div>

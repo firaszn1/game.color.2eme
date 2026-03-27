@@ -1,0 +1,85 @@
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🎮</div>
+    COLOR<span class="logo-accent">GAME</span>
+  </div>
+  <div class="nav-badge">PORTAL</div>
+</nav>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- Login Form -->
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="card-header">
+      <div class="card-title">LOGIN</div>
+      <div class="card-subtitle">Connectez-vous pour jouer</div>
+    </div>
+
+    <!-- Error Banner -->
+    <div *ngIf="errorMessage" class="error-banner">
+      <span>&#9888;</span>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- Email -->
+      <div class="field-group" [class.invalid]="submitted && f['username'].invalid">
+        <label class="field-label">Email</label>
+        <div class="field-input">
+          <span class="field-icon">&#64;</span>
+          <input type="email" formControlName="username" placeholder="exemple&#64;mail.com" />
+        </div>
+        <div class="field-error" *ngIf="submitted && f['username'].errors">
+          <span *ngIf="f['username'].errors?.['required']">* Email requis</span>
+          <span *ngIf="f['username'].errors?.['minlength']">* Minimum 7 caractères</span>
+          <span *ngIf="f['username'].errors?.['email']">* Email invalide</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="field-group" [class.invalid]="submitted && f['password'].invalid">
+        <label class="field-label">Mot de passe</label>
+        <div class="field-input">
+          <span class="field-icon">&#128274;</span>
+          <input type="password" formControlName="password" placeholder="••••••••" />
+        </div>
+        <div class="field-error" *ngIf="submitted && f['password'].errors">
+          <span *ngIf="f['password'].errors?.['required']">* Mot de passe requis</span>
+          <span *ngIf="f['password'].errors?.['minlength']">* Minimum 6 caractères</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="loading">
+        <span *ngIf="!loading">CONNEXION</span>
+        <span *ngIf="loading">CONNEXION...</span>
+      </button>
+
+    </form>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">OU</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="social-row">
+      <button class="btn-social" type="button">&#127760; Google</button>
+      <button class="btn-social" type="button">&#127918; Discord</button>
+    </div>
+
+    <p class="register-link">
+      Pas encore de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </p>
+
+  </div>
+</div>
